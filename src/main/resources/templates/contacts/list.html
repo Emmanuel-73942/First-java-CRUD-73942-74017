@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Manager</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 900px; margin: 3rem auto; padding: 0 1rem; color: #202124; }
+        h1 { margin-bottom: .4rem; }
+        .intro { color: #5f6368; margin-top: 0; }
+        .button { display: inline-block; padding: .6rem .9rem; border: 0; border-radius: 4px; background: #1769aa; color: white; text-decoration: none; font: inherit; cursor: pointer; }
+        table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; }
+        th, td { padding: .8rem; border-bottom: 1px solid #dadce0; text-align: left; }
+        th { background: #f8f9fa; }
+        .actions { display: flex; align-items: center; gap: .75rem; }
+        .link-button { padding: 0; border: 0; background: none; color: #1769aa; font: inherit; text-decoration: underline; cursor: pointer; }
+        .empty { margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; }
+    </style>
+</head>
+<body>
+<h1>Contact Manager</h1>
+<p class="intro">A simple place to keep track of your contacts.</p>
+<a class="button" th:href="@{/contacts/new}">Add contact</a>
+
+<p class="empty" th:if="${#lists.isEmpty(contacts)}">No contacts yet. Add one to get started.</p>
+<table th:unless="${#lists.isEmpty(contacts)}">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="contact : ${contacts}">
+        <td th:text="${contact.name}">Alex Example</td>
+        <td th:text="${contact.email}">alex@example.com</td>
+        <td th:text="${contact.phone != null and !contact.phone.isBlank() ? contact.phone : '—'}">555-0100</td>
+        <td>
+            <div class="actions">
+                <a th:href="@{/contacts/{id}/edit(id=${contact.id})}">Edit</a>
+                <form th:action="@{/contacts/{id}/delete(id=${contact.id})}" method="post">
+                    <button class="link-button" type="submit">Delete</button>
+                </form>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
